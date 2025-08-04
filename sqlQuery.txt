@@ -1,0 +1,54 @@
+create database Wepp;
+use Wepp;
+create table student(id int not null,rollno int,name varchar(50),subject varchar(50));
+select * from student;
+select id,name from student;
+-- Alter
+/*Add,modify,drop*/
+alter table student add primary key(id);
+alter table student add phone int;
+alter table student modify rollno bigint;
+alter table student drop column rollno;
+
+alter table student modify id int auto_increment;
+alter table student rename to Learner;
+-- truncate(remove all records from the table)
+truncate table learner;
+drop table learner;
+-- DML(insert,update,Delete)
+insert into student(id,rollno,name,subject)values('100','1','Govardhan','python');
+select * from student;
+insert into student(rollno,name,subject)values('2','Prachi','python'),('3','Krishna','Java'),('4','mohan','java');
+update student set subject='python' where(id=104);
+delete from student where id=103;
+-- DRL
+select id,name from student;
+-- Aliasing(AS)
+select id as StudentId,name as StudentName from student;
+select * from student where id=104;
+select * from student where id>=102;
+select * from student where id>100 and id<104;
+select * from student where id>100 or id<104;
+alter table student add DOB date;
+alter table student add classtime time;
+update student set `dob`='2000-1-23',`classtime`='7:00:00' where (id=100);
+create table course (cid int not null primary key auto_increment,cname varchar(50),duration int,fees int not null);
+insert into course(cname,duration,fees)values('WEPP','3','3000'),('WEPP','3','3000'),('PIJ','2','2000'),('AJP','4','4000'),('APJFSA','5','5000');
+select * from course;
+-- Distinct(unique)
+select  distinct cname from course;
+select  distinct cname,fees from course;
+-- Non Disntict(not support directly but by using != or <> for in equality 
+select c1.* from course c1 join course c2 on c1.cname=c2.cname where c1.cid<>c2.cid;
+
+select cname from course where fees>3000;
+select count(*) from course where duration>=3;
+select count(*) as Total_Course from course where duration>=3;
+select count(*) as Total_Course from course where fees<=3000;
+select max(fees) from course where duration>=3;
+select sum(fees) from course where cname='wepp';
+
+
+
+
+
